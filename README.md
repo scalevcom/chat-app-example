@@ -2,6 +2,8 @@
 
 A real-time chat app built entirely on [Scalev Apps](https://dev.scalev.com). Every room is its own Durable Object, with its own SQLite database and its own live WebSocket connections. The app grows by adding rooms, not by making one server bigger.
 
+**Try it live at [chat-app-example.scalev.app](https://chat-app-example.scalev.app).** Open it in two windows and create a room in one: it appears in the other right away. Anyone with the link can read and post, so keep it to test messages.
+
 ![Two people chatting in #product-launch, with an image, a reminder and a second room in the list](docs/screenshot.png)
 
 ## What it shows

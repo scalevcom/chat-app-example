@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.scalev/
+.wrangler/
+.env*
+*.sqlite*
+.DS_Store
+# Installed by `scalev link` and refreshed by each CLI update.
+.claude/skills/scalev-apps/
+.agents/skills/scalev-apps/

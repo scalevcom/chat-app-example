@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "build": "npm run build",
+  "assets": "dist",
+  "worker": "worker/index.ts",
+  "handler": "worker",
+  "durableObjects": {
+    "ROOMS": "ChatRoom",
+    "LIMITS": "RateLimiter"
+  },
+  "compatibilityDate": "2026-05-23"
+}

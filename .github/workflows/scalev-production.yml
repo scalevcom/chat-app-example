@@ -1,0 +1,44 @@
+name: Update Preview and publish on Scalev
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: scalev-PROJECT_ID
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: npm install --global @scalev/cli@0.8.0
+      - name: Build and deploy preview
+        env:
+          SCALEV_API_KEY: ${{ secrets.SCALEV_API_KEY }}
+        run: |
+          scalev deploy --json > "$RUNNER_TEMP/scalev-preview.json"
+          preview_url=$(jq -er '.preview_url' "$RUNNER_TEMP/scalev-preview.json")
+          printf '[Open preview](%s)\n' "$preview_url" >> "$GITHUB_STEP_SUMMARY"
+      - name: Publish the successful deployment
+        env:
+          SCALEV_API_KEY: ${{ secrets.SCALEV_API_KEY }}
+        run: |
+          deployment_id=$(jq -er 'select(.status == "ready") | .deployment_id' "$RUNNER_TEMP/scalev-preview.json")
+          scalev publish --deployment "$deployment_id" --json > "$RUNNER_TEMP/scalev-release.json"
+          app_url=$(jq -r 'if .status == "ready" then .url // empty else error("Publish did not finish") end' "$RUNNER_TEMP/scalev-release.json")
+          if [ -n "$app_url" ]; then
+            printf '[Open app](%s)\n' "$app_url" >> "$GITHUB_STEP_SUMMARY"
+          else
+            printf 'Published with public addresses turned off.\n' >> "$GITHUB_STEP_SUMMARY"
+          fi

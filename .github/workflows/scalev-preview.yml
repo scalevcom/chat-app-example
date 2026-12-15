@@ -22,7 +22,7 @@ jobs:
           node-version: '22'
           cache: npm
       - run: npm ci
-      - run: npm install --global @scalev/cli@0.8.0
+      - run: npm install --global @scalev/cli@0.9.3
       - name: Build and deploy preview
         env:
           SCALEV_API_KEY: ${{ secrets.SCALEV_API_KEY }}

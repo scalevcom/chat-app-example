@@ -96,7 +96,7 @@ Scalev Apps needs the Basic plan or higher.
 3. Optional: turn on `/ask` with an [Anthropic API key](https://platform.claude.com/settings/keys). Secret commands need a sign-in that includes secrets, and they prompt for the value without showing it:
 
    ```sh
-   scalev login --with-secrets
+   scalev auth login --with-secrets
    scalev apps secrets set ANTHROPIC_API_KEY --same
    ```
 

@@ -50,7 +50,7 @@ Browser ── WebSocket ─▶ worker ──▶ ChatRoom NAME
 
 ## Run it on your computer
 
-You need Node.js 22 or newer and the Scalev CLI 0.8.0 or newer.
+You need Node.js 22 or newer and the latest Scalev CLI.
 
 ```sh
 git clone https://github.com/scalevcom/chat-app-example.git

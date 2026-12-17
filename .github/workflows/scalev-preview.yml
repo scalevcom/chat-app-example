@@ -27,6 +27,6 @@ jobs:
         env:
           SCALEV_API_KEY: ${{ secrets.SCALEV_API_KEY }}
         run: |
-          scalev deploy --json > "$RUNNER_TEMP/scalev-preview.json"
+          scalev apps deploy --json > "$RUNNER_TEMP/scalev-preview.json"
           preview_url=$(jq -er '.preview_url' "$RUNNER_TEMP/scalev-preview.json")
           printf '[Open preview](%s)\n' "$preview_url" >> "$GITHUB_STEP_SUMMARY"

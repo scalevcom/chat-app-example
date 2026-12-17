@@ -20,7 +20,7 @@ A real-time chat app built entirely on [Scalev Apps](https://dev.scalev.com). Ev
 | Alarms, with one alarm serving several timers | `ChatRoom.alarm`: reminders, held-back directory reports, 30-day cleanup. `RateLimiter.alarm` deletes the object's own data. |
 | File storage (`FILES`) with browser and edge caching | [`worker/files.ts`](worker/files.ts) |
 | Secrets | `ANTHROPIC_API_KEY`, used by `/ask` |
-| Local development, Preview, Production and deploys from GitHub Actions | `scalev dev`, `scalev deploy`, [`.github/workflows`](.github/workflows) |
+| Local development, Preview, Production and deploys from GitHub Actions | `scalev apps dev`, `scalev apps deploy`, [`.github/workflows`](.github/workflows) |
 
 ## How it fits together
 
@@ -57,56 +57,55 @@ git clone https://github.com/scalevcom/chat-app-example.git
 cd chat-app-example
 npm install --global @scalev/cli@latest
 npm install
-scalev dev
+scalev apps dev
 ```
 
-`scalev dev` builds the app and runs the worker, all three Durable Object classes, SQLite and file storage at http://127.0.0.1:8792. It keeps their data in `.scalev/`. Secrets aren't available locally, so `/ask` tells you how to turn Claude on.
+`scalev apps dev` builds the app and runs the worker, all three Durable Object classes, SQLite and file storage at http://127.0.0.1:8792. It keeps their data in `.scalev/`. Secrets aren't available locally, so `/ask` tells you how to turn Claude on.
 
 Open it in two browser windows with different names. Create a room in one, and it appears in the other window's list straight away.
 
-To reload the page as you edit it, keep `scalev dev` running and start Vite in a second terminal:
+To reload the page as you edit it, keep `scalev apps dev` running and start Vite in a second terminal:
 
 ```sh
 npm run dev
 ```
 
-Vite sends API calls and WebSockets to `scalev dev`. Restart `scalev dev` after you change code in `worker/`.
+Vite sends API calls and WebSockets to `scalev apps dev`. Restart `scalev apps dev` after you change code in `worker/`.
 
 ## Deploy to Scalev
 
 Scalev Apps needs the Basic plan or higher.
 
-1. Sign in with your Scalev business ID, then create a project for this folder:
+1. From the chat folder, sign in if prompted and choose your business.
 
    ```sh
-   scalev login --business BUSINESS_ID
-   scalev link --name "Chat"
+   scalev apps setup
    ```
 
-   To use a project you already have, run `scalev link --project PROJECT_ID` instead. Either way, `scalev link` adds the project to `scalev.json`.
+   Choose **Create a new project** and enter **Chat**, or select an existing project by name. Setup links `scalev.json` and installs the Apps skill.
 
 2. Deploy a Preview and open it:
 
    ```sh
-   scalev deploy
-   scalev preview open
+   scalev apps deploy
+   scalev apps preview open
    ```
 
-   Preview is private. `scalev preview open` gives your browser access for an hour. Open the link in two windows to chat with yourself.
+   Preview is private. `scalev apps preview open` gives your browser access for an hour. Open the link in two windows to chat with yourself.
 
 3. Optional: turn on `/ask` with an [Anthropic API key](https://platform.claude.com/settings/keys). Secret commands need a sign-in that includes secrets, and they prompt for the value without showing it:
 
    ```sh
-   scalev login --with-secrets --business BUSINESS_ID
-   scalev secrets set ANTHROPIC_API_KEY --same
+   scalev login --with-secrets
+   scalev apps secrets set ANTHROPIC_API_KEY --same
    ```
 
    You can also add it on the project page under **Settings → Secrets**.
 
-4. Publish the Preview build to Production. Use the `deployment_id` that `scalev deploy --json` printed:
+4. Publish the Preview build to Production. Use the `deployment_id` that `scalev apps deploy --json` printed:
 
    ```sh
-   scalev publish --deployment DEPLOYMENT_ID
+   scalev apps publish --deployment DEPLOYMENT_ID
    ```
 
 Preview and Production each have their own objects, data and files. Deploying, publishing and rolling back change the code and keep the data.
@@ -115,7 +114,7 @@ Preview and Production each have their own objects, data and files. Deploying, p
 
 The two workflows in `.github/workflows` run only when you start them from the **Actions** tab, never on push.
 
-1. Run `scalev link` (above) and commit `scalev.json`.
+1. Run `scalev apps setup` (above) and commit `scalev.json`.
 2. In both workflow files, replace `PROJECT_ID` with the `project_id` from `scalev.json`.
 3. In Scalev, open **Settings → Developers → API Keys** and create a **Restricted Key** with `hosted_app:read` and `hosted_app:deploy`.
 4. On GitHub, save the key as a repository secret named `SCALEV_API_KEY`.
